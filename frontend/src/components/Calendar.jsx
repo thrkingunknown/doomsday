@@ -74,7 +74,7 @@ export default function Calendar() {
       {/* Background Blobs similar to Home */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-blue-200/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-green-200/30 rounded-full blur-3xl delay-1000" />
+        <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-green-200/30 rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-5xl flex gap-8 flex-col lg:flex-row items-start">
