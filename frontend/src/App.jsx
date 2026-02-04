@@ -7,23 +7,23 @@ import DoctorDashboard from "./components/DoctorDashboard";
 import PatientDashboard from "./components/PatientDashboard";
 import ExternalRedirect from "./components/ExternalRedirect";
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
-import { Routes, Route, BrowserRouter } from "react-router-dom";
-import { useState } from 'react';
+import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
 
 const theme = createTheme({
   typography: {
     fontFamily: [
-      '-apple-system',
-      'BlinkMacSystemFont',
+      "-apple-system",
+      "BlinkMacSystemFont",
       '"Segoe UI"',
-      'Roboto',
+      "Roboto",
       '"Helvetica Neue"',
-      'Arial',
-      'sans-serif',
+      "Arial",
+      "sans-serif",
       '"Apple Color Emoji"',
       '"Segoe UI Emoji"',
       '"Segoe UI Symbol"',
-    ].join(','),
+    ].join(","),
   },
   components: {
     MuiTextField: {
@@ -42,24 +42,23 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
-        <div className="app-container">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/forms" element={<Form />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-            <Route path="/patient-dashboard" element={<PatientDashboard />} />
-            <Route
-              path="*"
-              element={
-                <ExternalRedirect to="https://something-bice-rho.vercel.app/" />
-              }
-            />
-          </Routes>
-        </div>
-      </BrowserRouter>
+
+      <div className="app-container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/forms" element={<Form />} />
+          <Route path="/calendar" element={<Calendar />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+          <Route path="/patient-dashboard" element={<PatientDashboard />} />
+          <Route
+            path="*"
+            element={
+              <ExternalRedirect to="https://something-bice-rho.vercel.app/" />
+            }
+          />
+        </Routes>
+      </div>
     </ThemeProvider>
   );
 }
