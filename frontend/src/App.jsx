@@ -6,6 +6,7 @@ import Login from "./components/Login";
 import DoctorDashboard from "./components/DoctorDashboard";
 import PatientDashboard from "./components/PatientDashboard";
 import ExternalRedirect from "./components/ExternalRedirect";
+import NabhaMap from "./components/NabhaMap";
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 import { Routes, Route } from "react-router-dom";
 import { useState } from "react";
@@ -57,6 +58,7 @@ function App() {
               <ExternalRedirect to="https://something-bice-rho.vercel.app/" />
             }
           />
+          <Route path="/nabha-map" element={<NabhaMap />} />
         </Routes>
       </div>
     </ThemeProvider>
