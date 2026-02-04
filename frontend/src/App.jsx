@@ -58,7 +58,7 @@ function App() {
               <ExternalRedirect to="https://something-bice-rho.vercel.app/" />
             }
           />
-          <Route path="/nabha-map" element={<NabhaMap />} />
+          <Route path="/heatmap" element={<NabhaMap />} />
         </Routes>
       </div>
     </ThemeProvider>
