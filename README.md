@@ -1,1 +1,1 @@
-A project about optimizing and fixing the Low manpower in medical fields of Nabha
+A project about optimizing and fixing the low manpower in medical fields of Nabha
