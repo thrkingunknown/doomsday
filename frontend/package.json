@@ -18,10 +18,11 @@
     "@tailwindcss/vite": "^4.1.18",
     "framer-motion": "^12.31.0",
     "lucide-react": "^0.563.0",
+    "ol": "^7.4.0",
+    "open-location-code": "^1.0.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.6.1",
-    "ol": "^7.4.0",
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
