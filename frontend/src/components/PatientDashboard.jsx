@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Calendar from "./Calendar";
 import {
   Calendar as CalendarIcon,
   User,
@@ -15,9 +16,11 @@ import {
   Video,
   Pill,
 } from "lucide-react";
+import VoiceBooking from "./VoiceBooking";
 
 export default function PatientDashboard() {
   const [showForm, setShowForm] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorDetails, setErrorDetails] = useState(null);
@@ -33,7 +36,20 @@ export default function PatientDashboard() {
     gender: "female",
     address: "",
     symptoms: "",
+    appointmentDate: "",
+    appointmentTime: "",
   });
+
+  // Handler for Calendar callback
+  const handleSlotSelect = (date, time) => {
+    setFormData((prev) => ({
+      ...prev,
+      appointmentDate: date,
+      appointmentTime: time,
+    }));
+    setShowCalendar(false);
+    setShowForm(true);
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,6 +64,8 @@ export default function PatientDashboard() {
     setIsLoading(true);
     setErrorDetails(null);
 
+    console.log("Submitting formData:", formData);
+
     try {
       const response = await fetch(`/api/appointments`, {
         method: "POST",
@@ -61,8 +79,7 @@ export default function PatientDashboard() {
 
       if (response.ok) {
         let title = "Appointment Booked!";
-        let message =
-          "Your request has been received. A doctor will review your details shortly.";
+        let message = `Your request for ${formData.appointmentDate} at ${formData.appointmentTime} has been received.`;
         let icon = <CheckCircle size={40} className="text-green-600" />;
 
         // Priority Logic
@@ -182,6 +199,8 @@ export default function PatientDashboard() {
                   gender: "female",
                   address: "",
                   symptoms: "",
+                  appointmentDate: "",
+                  appointmentTime: "",
                 });
               }}
               className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all"
@@ -206,7 +225,27 @@ export default function PatientDashboard() {
 
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <AnimatePresence mode="wait">
-              {!showForm ? (
+              {/* State 1: Calendar View */}
+              {showCalendar ? (
+                <motion.div
+                  key="calendar"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                >
+                  <button
+                    onClick={() => setShowCalendar(false)}
+                    className="mb-4 flex items-center gap-2 text-slate-500 hover:text-slate-800 transition-colors"
+                  >
+                    <ArrowRight className="rotate-180" /> Back
+                  </button>
+                  <h2 className="text-2xl font-bold text-slate-900 mb-4 px-4">
+                    Select Date & Time
+                  </h2>
+                  <Calendar onSlotSelect={handleSlotSelect} isEmbedded={true} />
+                </motion.div>
+              ) : !showForm ? (
+                // State 0: Welcome Screen
                 <motion.div
                   key="hero"
                   initial={{ opacity: 0, y: 20 }}
@@ -222,16 +261,29 @@ export default function PatientDashboard() {
                   </h2>
                   <p className="text-xl text-slate-500 mb-10 max-w-xl mx-auto">
                     Book an appointment with our specialists quickly and easily.
-                    Fill out a simple form to get started.
+                    Get started by choosing a convenient time.
                   </p>
-                  <button
-                    onClick={() => setShowForm(true)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-4 px-10 rounded-full shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2 mx-auto hover:gap-4"
-                  >
-                    Book Appointment <ArrowRight size={20} />
-                  </button>
+                  <div className="flex flex-col gap-6 items-center justify-center">
+                    <button
+                      onClick={() => setShowCalendar(true)}
+                      className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-4 px-10 rounded-full shadow-lg shadow-blue-500/30 transition-all flex items-center justify-center gap-2 mx-auto hover:gap-4 w-full max-w-sm"
+                    >
+                      Select Appointment Time <ArrowRight size={20} />
+                    </button>
+
+                    <div className="flex items-center gap-4 w-full max-w-sm">
+                      <div className="h-px bg-slate-300 flex-1"></div>
+                      <span className="text-slate-400 text-sm font-medium">
+                        OR
+                      </span>
+                      <div className="h-px bg-slate-300 flex-1"></div>
+                    </div>
+
+                    <VoiceBooking />
+                  </div>
                 </motion.div>
               ) : (
+                // State 2: Patient Details Form
                 <motion.div
                   key="form"
                   initial={{ opacity: 0, y: 20 }}
@@ -241,17 +293,27 @@ export default function PatientDashboard() {
                   <div className="bg-slate-900 px-8 py-6 flex items-center justify-between">
                     <div>
                       <h2 className="text-2xl font-bold text-white mb-1">
-                        New Appointment
+                        Patient Details
                       </h2>
                       <p className="text-slate-400 text-sm">
-                        Please fill in your details below
+                        For Appointment on{" "}
+                        <span className="text-white font-semibold">
+                          {formData.appointmentDate}
+                        </span>{" "}
+                        at{" "}
+                        <span className="text-white font-semibold">
+                          {formData.appointmentTime}
+                        </span>
                       </p>
                     </div>
                     <button
-                      onClick={() => setShowForm(false)}
+                      onClick={() => {
+                        setShowForm(false);
+                        setShowCalendar(true); // Go back to calendar if cancelled
+                      }}
                       className="text-slate-400 hover:text-white px-3 py-1 text-sm border border-slate-700 rounded-lg hover:border-slate-500 transition-all"
                     >
-                      Cancel
+                      Change Time
                     </button>
                   </div>
 
@@ -281,7 +343,6 @@ export default function PatientDashboard() {
                         <div>
                           <label className={labelClasses}>Age</label>
                           <div className="relative">
-                            {/* Reusing calendar icon for age as typically done or use hash icon */}
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                               <span className="font-bold text-xs border border-slate-400 rounded px-0.5">
                                 12

@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+websockets
+python-multipart
+python-dotenv
+google-genai
+supabase
+pydantic

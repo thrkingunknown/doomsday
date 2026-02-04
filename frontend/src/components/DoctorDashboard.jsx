@@ -7,6 +7,8 @@ import {
   AlertCircle,
   Stethoscope,
   ClipboardList,
+  Calendar as CalendarIcon,
+  Clock,
 } from "lucide-react";
 
 export default function DoctorDashboard() {
@@ -27,6 +29,8 @@ export default function DoctorDashboard() {
             gender: pt.gender,
             address: pt.address,
             summary: pt.summary,
+            appointment_date: pt.appointment_date,
+            appointment_time: pt.appointment_time,
             priority: pt.priority,
             disease: pt.disease,
             symptoms: Array.isArray(pt.aiSymptoms)
@@ -125,6 +129,23 @@ export default function DoctorDashboard() {
                     </p>
                     <p className="text-sm text-slate-700">{patient.summary}</p>
                   </div>
+
+                  {patient.appointment_date && (
+                    <div className="flex gap-4">
+                      <div className="flex items-center gap-2 text-sm text-slate-600 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                        <CalendarIcon size={14} className="text-blue-500" />
+                        <span className="font-semibold">
+                          {patient.appointment_date}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-slate-600 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-100 w-full">
+                        <Clock size={14} className="text-blue-500" />
+                        <span className="font-semibold">
+                          {patient.appointment_time}
+                        </span>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-blue-50 p-2 rounded-lg">

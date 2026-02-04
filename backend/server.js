@@ -37,6 +37,22 @@ console.log("Supabase Client Initialized");
 
 // Routes
 
+// GET: Fetch booked slots for calendar
+app.get("/api/booked-slots", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("appointments")
+      .select("appointment_date, appointment_time");
+
+    if (error) throw error;
+    res.json(data);
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Error fetching slots", error: err.message });
+  }
+});
+
 // GET: Fetch all appointments (For Doctor Dashboard)
 app.get("/api/appointments", async (req, res) => {
   try {
@@ -72,11 +88,26 @@ app.get("/api/appointments", async (req, res) => {
 
 // POST: Create a new appointment (For Patient Dashboard)
 app.post("/api/appointments", async (req, res) => {
-  try {
-    const { name, age, gender, address, symptoms } = req.body;
+  try { 
+    console.log("------------------------------------------------");
+    console.log(
+      "Received Appointment Request:",
+      JSON.stringify(req.body, null, 2),
+    );
+
+    const {
+      name,
+      age,
+      gender,
+      address,
+      symptoms,
+      appointmentDate,
+      appointmentTime,
+    } = req.body;
 
     // Basic validation
     if (!name || !age || !gender || !address || !symptoms) {
+      console.warn("Missing required fields");
       return res.status(400).json({ message: "All fields are required" });
     }
 
@@ -141,7 +172,14 @@ app.post("/api/appointments", async (req, res) => {
       priority: parseInt(aiAnalysis.priority), // Ensure it is an int
       disease: aiAnalysis.disease,
       summary: aiAnalysis.summary,
+      appointment_date: appointmentDate || null,
+      appointment_time: appointmentTime || null,
     };
+
+    console.log(
+      "Inserting into Supabase:",
+      JSON.stringify(newAppointment, null, 2),
+    );
 
     const { data, error } = await supabase
       .from("appointments")
