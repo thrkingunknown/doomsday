@@ -10,6 +10,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< Updated upstream
+=======
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/roboto": "^5.2.9",
+    "@mui/icons-material": "^7.3.7",
+    "@mui/material": "^7.3.7",
+    "@tailwindcss/vite": "^4.1.18",
+    "framer-motion": "^12.31.0",
+    "lucide-react": "^0.563.0",
+>>>>>>> Stashed changes
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
