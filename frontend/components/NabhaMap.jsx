@@ -16,9 +16,11 @@ export default function NabhaMap() {
   const mapElementRef = useRef(null);
   const vectorSourceRef = useRef(null);
   const [points, setPoints] = useState([]);
+  const [address, setAddress] = useState('');
+  const [geocodeLoading, setGeocodeLoading] = useState(false);
+  const [geocodeError, setGeocodeError] = useState(null);
 
   useEffect(() => {
-    // initialize vector source and heatmap layer
     vectorSourceRef.current = new VectorSource();
 
     const heatmap = new HeatmapLayer({
@@ -39,10 +41,8 @@ export default function NabhaMap() {
       }),
     });
 
-    // handle click to add a point: convert map coordinate to lon/lat with toLonLat
     const clickHandler = (evt) => {
       const [lng, lat] = toLonLat(evt.coordinate);
-      // create feature in map projection
       const feature = new Feature({
         geometry: new Point(fromLonLat([lng, lat])),
         weight: 1,
@@ -60,8 +60,42 @@ export default function NabhaMap() {
     };
   }, []);
 
-  // click handling is attached during initialization (singleclick) above;
-  // no additional handlers are needed here.
+  const geocodeAddress = async (q) => {
+    setGeocodeError(null);
+    if (!q || !q.trim()) return null;
+    setGeocodeLoading(true);
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`;
+      const res = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+      if (!res.ok) throw new Error('Geocode request failed');
+      const data = await res.json();
+      if (!data || data.length === 0) {
+        setGeocodeError('No results');
+        return null;
+      }
+      const item = data[0];
+      const lat = parseFloat(item.lat);
+      const lng = parseFloat(item.lon);
+      return [lng, lat];
+    } catch (err) {
+      setGeocodeError(err.message || String(err));
+      return null;
+    } finally {
+      setGeocodeLoading(false);
+    }
+  };
+
+  const addHeatAtCoords = (lng, lat) => {
+    if (!vectorSourceRef.current) return;
+    const feature = new Feature({
+      geometry: new Point(fromLonLat([lng, lat])),
+      weight: 1,
+    });
+    vectorSourceRef.current.addFeature(feature);
+    setPoints((p) => [...p, [lat, lng]]);
+    if (mapRef.current) mapRef.current.getView().animate({ center: fromLonLat([lng, lat]), duration: 600 });
+  };
+
 
   const copyPoints = async () => {
     try {
@@ -75,13 +109,10 @@ export default function NabhaMap() {
     <div style={{ padding: 16 }}>
       <h2 style={{ marginTop: 0 }}>Nabha Sanitation Heatmap (OpenLayers)</h2>
       <p>Click on the map to mark a patient location. Heatmap updates automatically.</p>
-
-      <div ref={mapElementRef} style={{ height: '70vh', width: '100%' }} />
+      <div ref={mapElementRef} style={{ height: '75vh', width: '100%' }} />
 
       <div style={{ marginTop: 8, display: 'flex', gap: 12, alignItems: 'center' }}>
         <div><strong>Points:</strong> {points.length}</div>
-        <button onClick={copyPoints}>Copy points JSON</button>
-        <button onClick={() => { vectorSourceRef.current?.clear(); setPoints([]); }}>Clear</button>
       </div>
     </div>
   );
