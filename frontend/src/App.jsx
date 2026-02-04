@@ -6,24 +6,24 @@ import Login from "./components/Login";
 import DoctorDashboard from "./components/DoctorDashboard";
 import PatientDashboard from "./components/PatientDashboard";
 import ExternalRedirect from "./components/ExternalRedirect";
-import "./App.css";
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
 import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { useState } from 'react';
 
 const theme = createTheme({
   typography: {
     fontFamily: [
-      "-apple-system",
-      "BlinkMacSystemFont",
+      '-apple-system',
+      'BlinkMacSystemFont',
       '"Segoe UI"',
-      "Roboto",
+      'Roboto',
       '"Helvetica Neue"',
-      "Arial",
-      "sans-serif",
+      'Arial',
+      'sans-serif',
       '"Apple Color Emoji"',
       '"Segoe UI Emoji"',
       '"Segoe UI Symbol"',
-    ].join(","),
+    ].join(','),
   },
   components: {
     MuiTextField: {
