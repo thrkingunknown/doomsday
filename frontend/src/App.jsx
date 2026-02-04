@@ -1,11 +1,12 @@
 import React from 'react';
 import Form from '../components/Forms';
 import Home from '../components/Home';
+import Calendar from './Calendar';
+import './App.css';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import { Routes, Route, Router } from 'react-router-dom';
-import './App.css';
+import { useState } from 'react';
 
-// Create a theme instance to ensure MUI styles work correctly
 const theme = createTheme({
   typography: {
     fontFamily: [
