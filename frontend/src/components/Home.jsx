@@ -310,7 +310,7 @@ export default function Home() {
             onClick={() => navigate("/forms")}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-blue-300 text-white hover:bg-blue-700 px-10 py-4 rounded-full font-bold text-lg shadow-xl inline-flex items-center gap-2 transition-colors"
+            className="bg-blue-600 text-white hover:bg-blue-700 px-10 py-4 rounded-full font-bold text-lg shadow-xl inline-flex items-center gap-2 transition-colors"
           >
             Join the Movement <ArrowRight size={20} />
           </motion.button>
