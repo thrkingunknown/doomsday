@@ -1,0 +1,56 @@
+.calendar-root {
+  max-width:920px;
+  margin:18px auto;
+  padding:14px;
+  border-radius:12px;
+  background:var(--panel);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+.calendar-header {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;
+}
+.calendar-legend { display:flex; gap:12px; align-items:center }
+.legend-item{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted) }
+.dot{ width:12px; height:12px; border-radius:50%; display:inline-block }
+.dot.green{ background:var(--success) }
+.dot.yellow{ background:var(--warn) }
+.dot.red{ background:var(--danger) }
+
+.calendar-grid{
+  display:grid; grid-template-columns: repeat(7, 1fr); gap:10px;
+}
+.calendar-weekday{ text-align:center; font-weight:700; padding:8px 0; color:var(--muted); font-size:13px }
+.calendar-cell{ min-height:78px; border-radius:10px; padding:8px; text-align:left; display:flex; flex-direction:column; justify-content:space-between; border:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+.calendar-cell.empty{ background:transparent; border:0 }
+.calendar-cell.day{ cursor:pointer; transition:transform .12s ease, box-shadow .12s ease }
+.calendar-cell.day:hover{ transform:translateY(-4px); box-shadow: 0 6px 20px rgba(2,6,23,0.6) }
+.day-number{ font-size:14px; color:#fff; opacity:0.95 }
+.day-indicator{ height:8px; width:44px; border-radius:6px; margin-left:auto }
+.calendar-cell.green .day-indicator{ background:linear-gradient(90deg, rgba(40,167,69,0.95), rgba(40,167,69,0.7)) }
+.calendar-cell.yellow .day-indicator{ background:linear-gradient(90deg, rgba(255,193,7,0.95), rgba(255,193,7,0.7)) }
+.calendar-cell.red .day-indicator{ background:linear-gradient(90deg, rgba(220,53,69,0.95), rgba(220,53,69,0.7)) }
+.calendar-cell.selected{ box-shadow: 0 0 0 3px rgba(79,140,255,0.12) }
+
+.calendar-footer{ margin-top:14px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.03); color:var(--muted) }
+.selected-info{ font-size:14px }
+
+@media (max-width:760px){
+  .calendar-grid{ gap:8px }
+  .calendar-cell{ min-height:64px }
+  .slots-list{ grid-template-columns: repeat(2,1fr) }
+}
+
+/* Slot panel styles */
+
+/* Slot panel styles */
+.slot-panel{ margin-top:10px; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03) }
+.slot-panel-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px }
+.close-btn{ background:transparent; border:1px solid rgba(255,255,255,0.04); padding:6px 10px; border-radius:6px; cursor:pointer; color:var(--muted) }
+.slots-list{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px }
+.slot{ display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.02); color:#fff }
+.slot.open{ background:linear-gradient(90deg, rgba(40,167,69,0.06), rgba(40,167,69,0.02)) }
+.slot.booked{ background:linear-gradient(90deg, rgba(220,53,69,0.06), rgba(220,53,69,0.02)) }
+.slot-time{ font-weight:700; color:#fff }
+.slot-status{ font-size:13px; color:var(--muted) }
+
+
