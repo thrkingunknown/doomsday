@@ -4,6 +4,7 @@ const express = require("express");
 const { createClient } = require("@supabase/supabase-js");
 const cors = require("cors");
 const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { exec } = require("child_process");
 
 const app = express();
 
@@ -88,7 +89,7 @@ app.get("/api/appointments", async (req, res) => {
 
 // POST: Create a new appointment (For Patient Dashboard)
 app.post("/api/appointments", async (req, res) => {
-  try { 
+  try {
     console.log("------------------------------------------------");
     console.log(
       "Received Appointment Request:",
@@ -207,6 +208,37 @@ app.post("/api/appointments", async (req, res) => {
       .status(500)
       .json({ message: "Error creating appointment", error: err.message });
   }
+});
+
+// GET: Stock Prediction
+app.get("/api/predict-stock", (req, res) => {
+  const pythonScriptPath = path.join(__dirname, "Order pred", "pred.py");
+
+  exec(`python "${pythonScriptPath}"`, (error, stdout, stderr) => {
+    if (error) {
+      console.error(`exec error: ${error}`);
+      return res
+        .status(500)
+        .json({
+          message: "Error running prediction model",
+          error: error.message,
+        });
+    }
+    if (stderr) {
+      console.error(`stderr: ${stderr}`);
+      // Some warnings might appear in stderr, so we don't necessarily fail here
+    }
+
+    try {
+      const predictions = JSON.parse(stdout);
+      res.json(predictions);
+    } catch (parseError) {
+      console.error("Error parsing Python output:", parseError);
+      res
+        .status(500)
+        .json({ message: "Error parsing prediction results", output: stdout });
+    }
+  });
 });
 
 const PORT = process.env.PORT || 5000;
