@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -10,10 +10,17 @@ import {
   Pill,
   Activity,
   ShieldPlus,
+  Globe,
+  Sun,
+  Moon,
+  ChevronDown,
 } from "lucide-react";
 
 export default function Home() {
   const navigate = useNavigate();
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const [language, setLanguage] = useState("English");
+  const [theme, setTheme] = useState("light");
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -33,6 +40,48 @@ export default function Home() {
     <div className="w-full bg-slate-50 overflow-hidden">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+        {/* Language & Theme Controls */}
+        <div className="absolute top-6 right-6 z-50 flex items-center gap-4">
+          <button
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            className="p-2 rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all text-slate-700 hover:text-blue-600"
+          >
+            {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+
+          <div className="relative">
+            <button
+              onClick={() => setIsLangOpen(!isLangOpen)}
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm shadow-sm hover:shadow-md transition-all text-slate-700 font-medium"
+            >
+              <Globe size={18} />
+              <span>{language}</span>
+              <ChevronDown size={16} />
+            </button>
+
+            {isLangOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="absolute right-0 mt-2 w-32 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden py-1"
+              >
+                {["English", "Hindi", "Punjabi"].map((lang) => (
+                  <button
+                    key={lang}
+                    onClick={() => {
+                      setLanguage(lang);
+                      setIsLangOpen(false);
+                    }}
+                    className="w-full text-left px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </div>
+        </div>
+
         {/* Animated Background Elements */}
         <div className="absolute inset-0 z-0">
           <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-blue-200/30 rounded-full blur-3xl animate-pulse" />
@@ -48,7 +97,11 @@ export default function Home() {
             <span className="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-6">
               Healthcare for Everyone
             </span>
-            <img src="/logo.png" alt="Nabhya Logo" className="w-38 h-auto mx-auto mb-4"/>
+            <img
+              src="/logo.png"
+              alt="Nabhya Logo"
+              className="w-38 h-auto mx-auto mb-4"
+            />
             <h1 className="text-5xl sm:text-7xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
               Nabhya
             </h1>
@@ -315,7 +368,10 @@ export default function Home() {
             Join the Movement <ArrowRight size={20} />
           </motion.button>
         </div>
-        <a href="https://something-bice-rho.vercel.app/about" className="absolute bottom-4 right-4 text-sm text-blue-100 hover:text-white transition-colors">
+        <a
+          href="https://something-bice-rho.vercel.app/about"
+          className="absolute bottom-4 right-4 text-sm text-blue-100 hover:text-white transition-colors"
+        >
           About Us
         </a>
       </section>
