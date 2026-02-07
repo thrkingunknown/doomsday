@@ -200,14 +200,14 @@ export default function Login() {
             <p className="text-xs text-slate-400">
               By logging in, you agree to our{" "}
               <a
-                href="https://something-bice-rho.vercel.app/terms"
+                href={`${import.meta.env.VITE_MAIN_SITE_URL}/terms`}
                 className="text-slate-600 hover:text-blue-600"
               >
                 Terms of Service
               </a>{" "}
               and{" "}
               <a
-                href="https://something-bice-rho.vercel.app/privacy"
+                href={`${import.meta.env.VITE_MAIN_SITE_URL}/privacy`}
                 className="text-slate-600 hover:text-blue-600"
               >
                 Privacy Policy

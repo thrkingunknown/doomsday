@@ -26,7 +26,7 @@ export default function VoiceBooking() {
       setIsConnected(true);
 
       // Initialize WebSocket
-      const ws = new WebSocket("ws://localhost:8000/ws");
+      const ws = new WebSocket(import.meta.env.VITE_WEBSOCKET_URL);
       websocketRef.current = ws;
 
       ws.onopen = async () => {

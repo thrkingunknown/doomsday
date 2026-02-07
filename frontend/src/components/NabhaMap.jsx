@@ -88,7 +88,7 @@ export default function NabhaMap() {
 
     // 2. Try Photon API (Komoot) - Excellent for loose/fuzzy text
     try {
-      const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`;
+      const photonUrl = `${import.meta.env.VITE_PHOTON_API_URL}?q=${encodeURIComponent(query)}&limit=1`;
       const res = await fetch(photonUrl);
       const data = await res.json();
       if (data.features && data.features.length > 0) {
@@ -104,7 +104,7 @@ export default function NabhaMap() {
     // Only try checks if previous specific ones failed
     try {
       const cleanQuery = query.replace(/\+/g, " "); // Remove plus signs for standard search
-      const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(cleanQuery)}`;
+      const url = `${import.meta.env.VITE_NOMINATIM_API_URL}?format=json&limit=1&q=${encodeURIComponent(cleanQuery)}`;
       const res = await fetch(url, { headers: { "Accept-Language": "en" } });
       const data = await res.json();
       if (data && data.length > 0) {

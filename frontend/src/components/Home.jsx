@@ -369,7 +369,7 @@ export default function Home() {
           </motion.button>
         </div>
         <a
-          href="https://something-bice-rho.vercel.app/about"
+          href={`${import.meta.env.VITE_MAIN_SITE_URL}/about`}
           className="absolute bottom-4 right-4 text-sm text-blue-100 hover:text-white transition-colors"
         >
           About Us

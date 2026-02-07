@@ -14,8 +14,9 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
+      ...(process.env.ALLOWED_ORIGINS
+        ? process.env.ALLOWED_ORIGINS.split(",")
+        : []),
       process.env.FRONTEND_URL,
     ].filter((url) => url && url !== "undefined"),
     credentials: true,
@@ -217,12 +218,10 @@ app.get("/api/predict-stock", (req, res) => {
   exec(`python "${pythonScriptPath}"`, (error, stdout, stderr) => {
     if (error) {
       console.error(`exec error: ${error}`);
-      return res
-        .status(500)
-        .json({
-          message: "Error running prediction model",
-          error: error.message,
-        });
+      return res.status(500).json({
+        message: "Error running prediction model",
+        error: error.message,
+      });
     }
     if (stderr) {
       console.error(`stderr: ${stderr}`);

@@ -55,7 +55,7 @@ function App() {
           <Route
             path="*"
             element={
-              <ExternalRedirect to="https://something-bice-rho.vercel.app/" />
+              <ExternalRedirect to={`${import.meta.env.VITE_MAIN_SITE_URL}/`} />
             }
           />
           <Route path="/heatmap" element={<NabhaMap />} />
